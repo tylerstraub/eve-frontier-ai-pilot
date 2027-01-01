@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontier AI Pilot — A player’s guide to AI in EVE Frontier</title>
+<meta name="description" content="Meet the built-in Chista pilot, try a local model like Gemma, and learn what happens when you delegate a goal. An unofficial EVE Frontier player guide.">
+<meta name="theme-color" content="#0c0d0e">
+<meta property="og:image" content="https://tylerstraub.github.io/eve-frontier-ai-pilot/assets/horizon.webp">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css"><script defer src="pilot.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+</svg>
+<a class="skip" href="#models">Skip to guide</a>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><img src="assets/mark.svg" width="39" height="35" alt="">Frontier AI Pilot</a>
+<nav aria-label="Guide"><a href="#models">Models</a><a href="#tasks">Pilot tasks</a><a href="#agents">For agents</a></nav>
+<a class="repo" href="https://github.com/tylerstraub/eve-frontier-ai-pilot">GitHub <svg><use href="#up"/></svg></a>
+</div></header>
+<main id="home">
+<div class="hero"><div class="wrap">
+<div class="kicker"><i></i>EVE Frontier &nbsp; / &nbsp; Player guide</div>
+<h1>Your first<br>AI pilot<span>.</span></h1>
+<p>EVE Frontier ships with its own AI pilot. Try Chista, bring a local model, or give the built-in pilot a goal. No paid AI plan required.</p>
+<div class="actions"><a class="primary" href="#models">Get started <svg><use href="#down"/></svg></a><a class="secondary" href="#demo">Try the demo <svg viewBox="0 0 24 24"><path d="m7 4 12 8-12 8Z"/></svg></a></div>
+</div></div>
+<section class="wrap" id="models">
+<div class="kicker">01 <i></i> Cockpit chat</div>
+<h2>Choose your model</h2>
+<p>Pick who answers in the cockpit. You can change this later.</p>
+<div class="choices" role="group" aria-label="Cockpit model">
+<button data-choice="chista" aria-pressed="true" aria-controls="setup"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="9"/><ellipse cx="16" cy="16" rx="16" ry="5" transform="rotate(-32 16 16)"/><path d="M25 2v6m-3-3h6"/></svg><b>Built-in Chista</b><small>Included with the game</small></button>
+<button data-choice="ollama" aria-pressed="false" aria-controls="setup"><svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="18" rx="2"/><path d="M16 23v5m-7 0h14M8 10l4 4-4 4m7 0h6"/></svg><b>Local model</b><small>Gemma with Ollama</small></button>
+<button data-choice="custom" aria-pressed="false" aria-controls="setup"><svg viewBox="0 0 32 32"><path d="m12 10 5-5a7 7 0 0 1 10 10l-5 5M10 12l-5 5a7 7 0 0 0 10 10l5-5M11 21l10-10"/></svg><b>Other providers</b><small>LM Studio or your own endpoint</small></button>
+</div>
+<div id="setup" aria-live="polite">
+<article id="chista"><h3>Start with Chista 2B</h3><p>The Windows companion includes this small AI model and can run it on your computer. You don’t need an API key or a separate Swarm download.</p>
+<ol><li>Open PowerShell in the game’s <code>bin64</code> folder. Check for the bundled server and model below. Both checks should return <code>True</code>.</li>
+<li>Follow the connection steps below. In the setup tour choose <strong>Brain → Built-in pilot</strong>. If you already have a cockpit, look under <kbd>F4</kbd> Configuration.</li></ol>
+<pre><code>Test-Path .\llama\llama-server.exe
+Test-Path .\llama\models\chista-2b-Q4_K_M.gguf</code></pre>
+<p>Missing a file? Check your installation and version. File presence alone can’t tell you if the model will start.</p></article>
+<article id="ollama" hidden><h3>Use Gemma through Ollama</h3><ol><li>Use <a href="https://ollama.com/download">Ollama</a> on the same PC. If you need a model, review the <a href="https://ollama.com/library/gemma3">Gemma sizes</a> first. A download takes disk space and running it takes memory.</li>
+<li>Run the commands below. Replace <code>INSTALLED_TAG</code> with a local name from the list. Ask it to explain why 45 out of 50 is 90%. Type <code>/bye</code> to exit.</li>
+<li>After the connection steps, choose <strong>Brain → Ollama</strong> or <kbd>F4</kbd> Configuration and select that same tag. Keep Ollama on loopback and check <a href="https://docs.ollama.com/faq">local-only mode</a>.</li></ol>
+<pre><code>ollama list</code></pre><pre><code>ollama run INSTALLED_TAG</code></pre>
+<p>We verified that the selector listed a simulated model. Actual Gemma chat in the cockpit remains untested.</p></article>
+<article id="custom" hidden><h3>Point the cockpit at your model</h3><ol><li>Start a trusted local server and load a chat model. Check that a short conversation works in the provider’s own app first.</li>
+<li>After the connection steps, open <strong>Brain</strong> or <kbd>F4</kbd> Configuration. Choose <strong>LM Studio</strong> or <strong>OpenAI-compatible</strong>. Use the base URL and model ID shown by your server.</li>
+<li>For example, this is the local base URL for <a href="https://docs.ollama.com/api/openai-compatibility">Ollama’s compatible API</a>. Other servers may use different ports.</li></ol><pre><code>http://127.0.0.1:11434/v1</code></pre>
+<p>Check what data leaves your PC. A remote service may receive game information and charge for use. Keep keys out of prompts. Provider support varies by build.</p></article>
+</div>
+<div class="note"><strong>Want to give it a goal?</strong> This selection is for conversation. In our tests, delegated tasks still went to the built-in server. <a href="#tasks">See how tasks work ↓</a></div>
+<details id="connect"><summary>Connect to one pilot on Windows</summary>
+<p>These are proposed first steps for the bundled Windows companion. We haven’t verified a full live pairing. Stay with the <a href="#demo">offline demo</a> if someone else is piloting or you need a strictly read-only setup.</p>
+<ol><li>Start the game normally and stay docked. Review the current terms in <strong>Settings → Ghost Protocol</strong>. If you choose to allow external programs, check the blockchain setting before and after. An earlier build changed both together. Wallet access is separate.</li>
+<li>In PowerShell inside <code>bin64</code>, check the version and available clients. Keep the output private.</li></ol>
+<pre><code>.\ghostprotocol.exe --version
+.\ghostprotocol.exe list
+.\ghostprotocol.exe pair --help</code></pre>
+<p>Use local help to request only the scopes you intend. Start with <code>observe</code> if available. Check the exact character, program and permissions in game before approving. If the list is empty, check the build, session and feature availability first. Decline anything unexpected. <strong>Observe can include actions.</strong> See the <a data-doc="start">pairing guide</a> for details.</p>
+<p>Replace PROGRAM and CHARACTER with your approved names before running this example.</p>
+<pre><code>.\ghostprotocol.exe --program "PROGRAM" --character "CHARACTER" cockpit</code></pre>
+<p>Choose your model and open <kbd>F1</kbd> GHOST when available. Try “Explain the difference between an empty hold and a stale reading.” Conversation can trigger game commands. A prompt alone cannot prevent that. Revoke temporary access in game when finished.</p></details>
+<details><summary>Do I need Swarm or Army of One?</summary><p>No extra download. On the Windows packages we checked, <code>swarm.exe</code>, <code>armyofone.exe</code> and <code>ghostprotocol.exe</code> were identical copies. This guide uses the last name throughout. The game API lets software issue commands. The companion adds chat and a loop that can choose commands for a goal.</p></details>
+</section>
+<section id="tasks"><div class="wrap">
+<div class="kicker">02 <i></i> Built-in pilot</div>
+<h2>Give Chista a goal</h2>
+<p>The companion gathers ship context, asks the model what to do, tries a command and feeds the result back. It repeats until the pilot finishes, hits a limit or gets stuck.</p>
+<div id="demo" class="demo">
+<div><div class="kicker">Offline demo</div><h3>When should I get an alert?</h3>
+<p>Try a fictional cargo alert. The rule is 90% or more. A reading older than 15 seconds is unknown.</p>
+<label for="load">Cargo used <output id="count">45 / 50</output></label>
+<input id="load" type="range" min="0" max="50" value="45">
+<label class="check"><input type="checkbox" id="stale"> Reading is stale</label></div>
+<div class="result" aria-live="polite"><div class="kicker">Calculated locally</div><strong id="verdict">Alert · 90%</strong><p id="reason">45 out of 50 reaches the alert threshold.</p><small>No game connection or model calls.</small></div></div>
+<h3>What happened with the real model?</h3>
+<p>We ran the packaged Chista against a fictional game. It sometimes repeated reads and even tried a similarly named action, which the test service refused.</p>
+<div class="replay">
+<div class="bar"><span class="kicker">Lab replay · Run 4</span><span id="progress">1 / 4</span></div>
+<div aria-live="polite"><h3 id="phase">The goal</h3>
+<p id="event">Ask Chista to check the hold, give the tag and say ALERT if the hold is at least 90% full. The tag is hidden from the initial prompt.</p></div>
+<div class="bar"><button class="secondary" id="prev" disabled>Previous</button><button class="primary" id="next">Next step →</button></div>
+</div>
+<div class="stats"><div><b>6/6</b>Found the hidden tag when asked for that alone</div><div><b>4/6</b>Reported the tag when asked for a tag and an alert</div><div><b>0/6</b>Included the requested word ALERT at 90% full</div></div>
+<p>All six two-part tasks reported <code>done</code>. For reliable alerts, calculate the threshold in code and let a model explain it. <a data-doc="chista-lab">Read the six trials ↗</a></p>
+<details><summary>Try a bounded pilot task in PowerShell</summary>
+<p>Only after <a href="#connect">checking the connection and permissions</a>. This can issue actions. Stay docked with no other controller. Avoid delegation entirely if you require guaranteed read-only behavior.</p>
+<p>In <code>bin64</code>, check <code>.\ghostprotocol.exe pilot-task --help</code>. Without an available client it can fall back to general help. Replace both uppercase names before trying this proposed example.</p>
+<pre><code>.\ghostprotocol.exe --program "PROGRAM" --character "CHARACTER" pilot-task --goal "Report current cargo usage. Do not take actions." --scopes observe --max-steps 2 --max-minutes 1</code></pre>
+<p>Defaults are 20 steps and 10 minutes. We’ve shortened both here. Read every step’s <code>ok</code> value, refusals and final state. Check fresh state independently. Stopping can leave a step in flight. Never automatically retry an uncertain action.</p></details>
+<details><summary>Can I give Gemma the same job?</summary><p>The built-in task interfaces exposed no model selector. In three isolated profiles with fictional Ollama settings, both command-line and MCP tasks targeted the built-in server. Without the local runtime and model, the command-line task failed and the MCP task tools disappeared.</p><p>For Gemma, keep the loop in your own program. Give it only the facts it needs and enforce allowed reads in code. <a data-doc="built-in-pilot">See the routing experiment ↗</a></p></details>
+</div></section>
+<section id="agents" class="wrap">
+<div class="kicker">03 <i></i> For agents</div>
+<h2>Build your own integration</h2>
+<p>Pick a project. Copy the brief into your coding agent and ask it to show you a working offline version first.</p>
+<label for="project">Project</label>
+<select id="project"><option>Local cargo alert with Gemma</option><option>Built-in pilot task monitor</option><option>Heat and fuel watch</option></select>
+<div class="brief"><div class="bar"><strong>Agent brief</strong><button class="primary" id="copyBrief"><svg><use href="#copy"/></svg> Copy brief</button></div><pre id="briefText" tabindex="0"></pre></div>
+<p><a href="AGENT.md" download>Download starter Markdown ↓</a> &nbsp; · &nbsp; <a data-doc="local-pilot">Open the full local model lab ↗</a></p>
+<details><summary>How do I monitor a task from another agent?</summary><p>An MCP host can use the companion’s compact <code>mcp --meta</code> interface. Discover the tools actually offered first. MCP lets a coding agent call tools in a running companion. The following are example input objects for three separate tools. Keep the same server process and replace the example ID with the ID returned at start.</p>
+<p><code>pilot_task</code> delegates a goal and can issue game commands.</p><pre><code>{"goal":"Report cargo usage","max_steps":2,"max_minutes":1,"scopes":["observe"]}</code></pre>
+<p><code>pilot_task_status</code> returns progress. Use <code>next_since</code> for the next poll.</p><pre><code>{"task_id":"pt-1","since":0}</code></pre>
+<p><code>pilot_task_stop</code> requests cancellation. Watch for a terminal state and late steps.</p><pre><code>{"task_id":"pt-1"}</code></pre>
+<p><a data-doc="pilot-tasks">Full task lifecycle ↗</a></p></details>
+</section>
+</main>
+<footer><div class="wrap"><strong>Frontier AI Pilot</strong><p>Unofficial community guide · Windows package 3879321 · Companion 1.0.0+634</p>
+<p>Tests ran under Wine with simulated game services. Real Chista inference used a separate local server environment and test adapters. Live operation, fleet access and shared memory with in-game Chista remain unverified.</p>
+<a href="https://github.com/tylerstraub/eve-frontier-ghost-protocol/tree/dc08ce171348e49efc315e1c217f05178eb92841">Reviewed evidence ↗</a> &nbsp; · &nbsp; <a data-doc="companion-updates">Check a newer build ↗</a> &nbsp; · &nbsp; <a data-doc="swarm">Ghost Protocol reference ↗</a> &nbsp; · &nbsp; <a href="#home">Back to top ↑</a></div></footer>
+<div id="notice" role="status"></div>
+</body></html>
