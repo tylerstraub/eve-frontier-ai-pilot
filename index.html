@@ -72,6 +72,13 @@ Test-Path .\llama\models\chista-2b-Q4_K_M.gguf</code></pre>
 <div class="kicker">02 <i></i> Built-in pilot</div>
 <h2>Give Chista a goal</h2>
 <p>The companion gathers ship context, asks the model what to do, tries a command and feeds the result back. It repeats until the pilot finishes, hits a limit or gets stuck.</p>
+<div class="demo" id="mining">
+<div><div class="kicker">Simulated flight</div><h3>Can I just say “go mine”?</h3>
+<p>Chista flew within range of a nearby asteroid and scanned it twice. After 20 steps the hold was still empty. <strong>It never started the laser.</strong></p></div>
+<div><div class="kicker">Same pilot software</div><h3>What could it send?</h3>
+<p>With scripted decisions, the runner sent all 302 game commands listed by full MCP to a simulator, including start and stop mining. A live ship still needs permission and the right conditions.</p></div>
+</div>
+<p><a data-doc="mining-lab">See the mining tests ↗</a> &nbsp; · &nbsp; <a href="#mining-project">Build a mining checker ↓</a></p>
 <div id="demo" class="demo">
 <div><div class="kicker">Offline demo</div><h3>When should I get an alert?</h3>
 <p>Try a fictional cargo alert. The rule is 90% or more. A reading older than 15 seconds is unknown.</p>
@@ -98,12 +105,12 @@ Test-Path .\llama\models\chista-2b-Q4_K_M.gguf</code></pre>
 </div></section>
 <section id="agents" class="wrap">
 <div class="kicker">03 <i></i> For agents</div>
-<h2>Build your own integration</h2>
+<h2 id="mining-project">Build your own integration</h2>
 <p>Pick a project. Copy the brief into your coding agent and ask it to show you a working offline version first.</p>
 <label for="project">Project</label>
-<select id="project"><option>Local cargo alert with Gemma</option><option>Built-in pilot task monitor</option><option>Heat and fuel watch</option></select>
+<select id="project"><option>Local cargo alert with Gemma</option><option>Built-in pilot task monitor</option><option>Heat and fuel watch</option><option>Did mining actually start?</option></select>
 <div class="brief"><div class="bar"><strong>Agent brief</strong><button class="primary" id="copyBrief"><svg><use href="#copy"/></svg> Copy brief</button></div><pre id="briefText" tabindex="0"></pre></div>
-<p><a href="AGENT.md" download>Download starter Markdown ↓</a> &nbsp; · &nbsp; <a data-doc="local-pilot">Open the full local model lab ↗</a></p>
+<p><a id="download" href="AGENT.md" download>Download project Markdown ↓</a> &nbsp; · &nbsp; <a data-doc="local-pilot">Open the full local model lab ↗</a></p>
 <details><summary>How do I monitor a task from another agent?</summary><p>An MCP host can use the companion’s compact <code>mcp --meta</code> interface. Discover the tools actually offered first. MCP lets a coding agent call tools in a running companion. The following are example input objects for three separate tools. Keep the same server process and replace the example ID with the ID returned at start.</p>
 <p><code>pilot_task</code> delegates a goal and can issue game commands.</p><pre><code>{"goal":"Report cargo usage","max_steps":2,"max_minutes":1,"scopes":["observe"]}</code></pre>
 <p><code>pilot_task_status</code> returns progress. Use <code>next_since</code> for the next poll.</p><pre><code>{"task_id":"pt-1","since":0}</code></pre>
@@ -113,6 +120,6 @@ Test-Path .\llama\models\chista-2b-Q4_K_M.gguf</code></pre>
 </main>
 <footer><div class="wrap"><strong>Frontier AI Pilot</strong><p>Unofficial community guide · Windows package 3879321 · Companion 1.0.0+634</p>
 <p>Tests ran under Wine with simulated game services. Real Chista inference used a separate local server environment and test adapters. Live operation, fleet access and shared memory with in-game Chista remain unverified.</p>
-<a href="https://github.com/tylerstraub/eve-frontier-ghost-protocol/tree/dc08ce171348e49efc315e1c217f05178eb92841">Reviewed evidence ↗</a> &nbsp; · &nbsp; <a data-doc="companion-updates">Check a newer build ↗</a> &nbsp; · &nbsp; <a data-doc="swarm">Ghost Protocol reference ↗</a> &nbsp; · &nbsp; <a href="#home">Back to top ↑</a></div></footer>
+<a href="https://github.com/tylerstraub/eve-frontier-ghost-protocol/tree/956cd9a220680f73cbf4452d1185396a50a3e07b">Reviewed evidence ↗</a> &nbsp; · &nbsp; <a data-doc="companion-updates">Check a newer build ↗</a> &nbsp; · &nbsp; <a data-doc="swarm">Ghost Protocol reference ↗</a> &nbsp; · &nbsp; <a href="#home">Back to top ↑</a></div></footer>
 <div id="notice" role="status"></div>
 </body></html>

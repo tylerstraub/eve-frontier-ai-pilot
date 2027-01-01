@@ -1,16 +1,18 @@
 {
-  "docs/swarm.md": "eb725a59c7382881c2b59270815c24e43719d2990be326e2e353adf3f3b1840e",
+  "docs/swarm.md": "19d33debfa27005321d40eedff0560c2ac86b3c52e3079c00e9e4275a4da647a",
   "docs/built-in-pilot.md": "6b352601ec1726bf0b231c290536934315eb415a80c60869448f8cb23fde64f8",
   "docs/chista-lab.md": "45ca4851b3f68589707453fc43ad928b7808f21bba589fde85223629d55a9666",
   "docs/local-pilot.md": "bce6348766f6c0e7e24a863801cdba0b2429a54c2f13d03f708a5d378dda203f",
-  "docs/pilot-tasks.md": "96ece879b474932c13b664e0ed4c411aff66a39cfa7da084372759c8510bf489",
+  "docs/pilot-tasks.md": "73e2b18b36ff02d8643b0b36864125538fcbe3f54557733581acf3289acde0f2",
   "docs/swarm-cli.md": "31496a39000eef805cabca0dabe296ba3c14e5302bd6890f8c3c61f57126c9b6",
-  "docs/companion-updates.md": "c29ae447e29d0fe4999b9b45dddea4787a6bfc3014ad4e4bbcf277117e094703",
+  "docs/companion-updates.md": "fca9d9be7778c0c8560ec9d4b76a047816eaf3aab576ae8afbdf7f8600172aa8",
   "docs/start.md": "bbfb496bbd264349ca61e10393f3f4f1b02438ee9f9e899116edd50aa9f4b401",
   "docs/permissions.md": "9689fe39ee8078ca64a74f494e3a62c87ffe211a20a77bfe9410278cb1a3ddc7",
   "data/companions/634.json": "4664564287791c5051eea21de86c67341afd666ea24792663deaf7d30158214d",
   "data/companions/634-cli.json": "81ff10d05affd2be0b97c806ce3e396442e201dede5871abe6c53876fe11d872",
   "data/companions/634-lab.json": "6f34b55aae229d81ef182661f96d8ae3d3b9c2d0635bd1fe7086798c1e81322a",
   "data/companions/windows.json": "c341336b38b54e19f539f3bb2bc73ad52197058fe5c75b628b7d015de7f47a10",
-  "data/companions/signals.json": "3aa512c5823bace137a74bc0f8c10e98b78ba388489ac5d5ed0f24fb6d7ff8db"
+  "data/companions/signals.json": "3aa512c5823bace137a74bc0f8c10e98b78ba388489ac5d5ed0f24fb6d7ff8db",
+  "docs/mining-lab.md": "45d0a89a87acf1cda2256e1d9d86d1943faf2b88235e898092513b6a24e56491",
+  "data/3871971.json": "e667dd33550cd69614f9a762590ecd8dafabcc4efab75148d82eeebd09ae06fb"
 }
